@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数据可视化</title>
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <!-- 头部 -->
+    <header>
+      <h1>数据可视化大屏-数海行舟队</h1>
+      <div class="show-time"></div>
+      <script>
+        var t = null;
+        t = setTimeout(time, 1000); //开始运行
+        function time() {
+          clearTimeout(t); //清除定时器
+          dt = new Date();
+          var y = dt.getFullYear();
+          var mt = dt.getMonth() + 1;
+          var day = dt.getDate();
+          var h = dt.getHours(); //获取时
+          var m = dt.getMinutes(); //获取分
+          var s = dt.getSeconds(); //获取秒
+          document.querySelector(".show-time").innerHTML =
+            "当前时间：" +
+            y +
+            "年" +
+            mt +
+            "月" +
+            day +
+            "日-" +
+            h +
+            "时" +
+            m +
+            "分" +
+            s +
+            "秒";
+          t = setTimeout(time, 1000); //设定定时器，循环运行
+        }
+      </script>
+    </header>
+
+    <!-- 页面主体 -->
+    <section class="mainbox">
+      <!-- 左侧盒子 -->
+      <div class="column">
+        <div class="panel">
+        <h2>热点评论预警</h2>
+        <table class="comment-table">
+          <thead>
+            <tr>
+              <th class="rank">排名</th>
+              <th>评论内容</th>
+              <th class="likes">点赞数</th>
+            </tr>
+          </thead>
+          <tbody id="comment-body">
+            <!-- JS 动态生成行 -->
+          </tbody>
+        </table>
+        
+
+        <style>
+        body {
+        margin: 0;
+        font-family: "Microsoft YaHei", Arial, sans-serif;
+        background-color: #0d1b2a;
+        color: #fff;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 16px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,150,255,0.2);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #4cc9f0;
+      }
+
+      .comment-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .comment-table th, .comment-table td {
+        padding: 12px 16px;
+        text-align: left;
+        vertical-align: middle;
+        white-space: nowrap;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .comment-table th {
+        background: rgba(255,255,255,0.1);
+        font-size: 16px;
+      }
+
+      .comment-table tr:nth-child(odd) {
+        background: rgba(255,255,255,0.03);
+      }
+
+      .rank {
+        width: 40px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .likes {
+        width: 80px;
+        text-align: right;
+        font-weight: bold;
+      }
+
+      /* 排名前三高亮 */
+      .first { color: lch(52.09% 99.56 39.48); font-weight: bold; }
+      .second { color: hsl(60, 95%, 49%); font-weight: bold; }
+      .third { color: hsl(30, 93%, 47%); font-weight: bold; }
+
+      /* 单元格内跑马灯效果-左边起点 */
+      .marquee {
+        display: inline-block;
+        white-space: nowrap;
+        position: absolute;
+        left: 0; /* 左边起点 */
+        animation: scroll-left linear infinite;
+      }
+
+      @keyframes scroll-left {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); } /* 向左滚动 */
+      }
+        </style>
+
+          <script>
+          const comments = [
+            { text: "景区区门口排队进车的地方有工作人员上前身份证实名购票,买票好要继续开车十多公里到停车场,停车场有1号到6号还有临时停车场,有工作人员指引,每个停车场距离景区游客中心都不远,停车免费。游客中心有咖啡厅快餐厅超市等等。 建议自带些食物和水和羽绒服或大衣还有氧气瓶。由于高反没有坐缆车(缆车需要提前网上预约)坐景区大巴直接到蓝月谷方向的。景区大巴一共两站,司机会建议第一站下车之后坐电瓶车游览50元/人 。如果想省钱可以直接坐景区大巴到终点然后沿着河水旁边的栈道往上走一路边走边游玩（大约3km）（2016年之前没有电瓶车游玩的时候都是这样玩蓝月谷的）电瓶车是从上往下开停三个景点（也是水边栈道）。", likes: 300 },
+            { text: "玉龙雪山景色没话说，白茫茫一片，做缆车的时候看的特别刺激，坐大巴上去时候还没啥高原反应，缆车一坐上去就有点头疼。丽江太阳很晒，建议做好防晒工作，雪山上不带墨镜的话眼睛可能都会被晃花，防寒服根据自己体质跟衣服考虑，裤子建议多穿点，氧气瓶肯定要的，氧气瓶古城有卖的20多一瓶，如果在山上或者借衣服的地方买估计六七十一瓶，如果报团或者一日游都会送一瓶。体质不好不建议上雪山，就算吸氧也很累的，不要妄想一口气上去，可以走一会休息一会，也看到不少十一二岁小孩子爬雪山，过度依赖氧气瓶也是不好的，可以大口快速呼吸缓解，下来时排队坐缆车，人比较多容易缺氧。一般下雪或者大风天气，都是封山的，去之前看好天气预报，不然白跑一趟，山上海拔比较高吃火锅什么就免了吧，萝卜都煮不烂。", likes: 149 },
+            { text: "来丽江最值得一去的地方了，冬天拉市海不让游船，趣味性就小了很多。来玉龙算是体验最好的了。索道体验就很好玩，很安全，平稳，能看雪山不同的景色。雪山上比较冷，大衣，氧气罐很。从雪山平台处登顶只有300多米，却比平时走的累很多，走一段楼梯都要吸氧，下山好一些，氧气罐很受用，最后也没用完，后面还真有些头疼，下山后慢慢就好了。景色特别美，就看到一丝丝的云彩在飘动。特别好。对了，中间的蓝月湖一定要去，蓝色的湖水因为含有什么元素来着，忘记了，没有鱼，但特别漂亮。", likes: 141 },
+            { text: "今天是我们整个行程中走路最多的一天，我们今天要去的是玉龙雪山。玉龙雪山门票是要提前预定的，现场不售票。我们门票是在携程上定的，往返大索道＋往返环保车＋印象丽江演出，RMB408元。取票地点在丽江古城，出发当天早上7:30~8:30取票。进入公园山门时还需要交纳进山费每人RMB100元。一般来玉龙雪山都是要玩大索道这条线的，可以登上雪山。整个行程下来还是挺顺利的，一定要早取票早出发，赶在团队游前面，不然大索道会排队的。玉龙雪山海拔5596米，是纳西族心中的神山。这次我们很幸运，天气非常好，在山顶看到了雪山的全貌。上山记得一定要穿羽绒服，手套、围巾、帽子都招呼着，风大真的很冷。下山后去看了印象丽江，很有民族特色的表演，露天场景，以雪山为舞台背景，演员是当地原住民，很壮观。最后一站是蓝月谷，蓝月谷是玉龙雪山融水形成的很清澈，蓝月谷又名白水河，在晴天时，水的颜色是蓝色的，而且山谷呈月牙形，远看就像一轮蓝色的月亮镶嵌在玉龙雪山脚下，所以名叫蓝月谷，这里有很多拍婚纱照的情侣，可惜天空下起了小雨，湖水颜色渐渐变白了，气温也降了下来。满辛苦的一天，拖着疲惫的身体，晚上要好好犒劳一下自己。", likes: 127 },
+            { text: "玉龙雪山在纳西语中被称为“欧鲁”，意为“天山”。其十三座雪峰连绵不绝，宛若一条“巨龙”腾越飞舞，故称为“玉龙”。作为纳西族人民心目中的圣山，玉龙雪山海拔5000多米的高度，一直是让我这种菜鸡心存畏惧的。就怕自己高反。我们去的那天，雾挺大的，雪后来也越下越大，山峰看不见有什么关系，一点也不妨碍我走脚下的路。最推荐：就问有多少人爬玉龙雪山，是为了跟这块4680米石头拍照留念的，人生又一新成就达成！注意tips：1、玉龙雪山的门票在丽江旅游微信公众号上可以买到，面值两百元。携程上雪山 +穿梭巴士 +蓝月谷的套票是240，需要提前一天购买。2、记得在上山之前，一定吃点巧克力，这样可以防止高原反应。3、雪山上比较冷，怕冻的同学们记得租羽绒服穿，一件50元，橙色的那种是最保暖的，这种时候就不要风度要温度了，以免上去被冻傻了。4、雪山酒店里有氧气瓶，非常轻便可以随身携带。而且我告诉你，人生里第一次在高山上吸氧的感觉，简直爽歪歪了，真的好像吸进去的不是氧气是仙气呢~~~。", likes: 115 },
+          ];
+
+          // 按点赞数排序
+          comments.sort((a,b)=>b.likes-a.likes);
+
+          const tbody = document.getElementById("comment-body");
+
+          comments.forEach((c, idx)=>{
+            const tr = document.createElement("tr");
+
+            // 排名
+            const tdRank = document.createElement("td");
+            tdRank.className = "rank";
+            tdRank.textContent = idx+1;
+            if(idx===0) tdRank.classList.add("first");
+            else if(idx===1) tdRank.classList.add("second");
+            else if(idx===2) tdRank.classList.add("third");
+
+            // 评论内容
+            const tdText = document.createElement("td");
+            if(c.text.length > 20){ // 超长文字启用滚动
+              const span = document.createElement("span");
+              span.className = "marquee";
+              span.style.animationDuration = (c.text.length * 1.2) + "s"; // 动态速度
+              span.textContent = c.text;
+              tdText.appendChild(span);
+            } else {
+              tdText.textContent = c.text; 
+            }
+            if(idx<3) tdText.classList.add(idx===0?"first":idx===1?"second":"third");
+
+            // 点赞数
+            const tdLikes = document.createElement("td");
+            tdLikes.className = "likes";
+            tdLikes.textContent = c.likes;
+            if(idx<3) tdLikes.classList.add(idx===0?"first":idx===1?"second":"third");
+
+            tr.appendChild(tdRank);
+            tr.appendChild(tdText);
+            tr.appendChild(tdLikes);
+            tbody.appendChild(tr);
+          });
+        </script>
+      </div>
+
+
+        <div class="panel line">
+          <h2>关注热点预警</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+
+        <div class="panel pie">
+          <h2>评分预警</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+
+
+      </div>
+      <!-- 中间盒子 -->
+      <div class="column">
+        <!-- 头部 no模块 -->
+        <div class="no">
+          <div class="no-hd">
+            <ul>
+              <li>4137</li>
+              <li>653</li>
+            </ul>
+          </div>
+          <div class="no-bd">
+            <ul>
+              <li>正向评论数量</li>
+              <li>负向评论数量</li>
+            </ul>
+          </div>
+        </div>
+        <!-- map模块 -->
+        <div class="map">
+          <div class="map1"></div>
+          <div class="map2"></div>
+          <div class="map3"></div>
+          <div class="chart"></div>
+        </div>
+      </div>
+      <!-- 右侧盒子 -->
+      <div class="column">
+        <div class="panel bar2">
+          <h2>情感预警</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+
+        <div class="panel line2">
+          <h2>情感变化预警 2025</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+
+        <div class="panel pie2">
+          <h2>省外情感分布-正向</h2>
+          <div class="chart"></div>
+          <div class="panel-footer"></div>
+        </div>
+      </div>
+    </section> 
+
+    <script src="js/flexible.js"></script>
+    <script src="js/echarts.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <!-- 引入china.js 完成地图模块 -->
+    <script src="js/china.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
